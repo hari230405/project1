@@ -1,56 +1,89 @@
- IPL Season Analysis Dashboard (2008–2025) — Power BI
-Power BI DAX Data Analytics Status
+# 🏏 IPL Season Analysis Dashboard (2008–2025) — Power BI
 
-An interactive Power BI dashboard analysing 17 seasons of IPL data (2008–2025) — covering match outcomes, player performances, team standings, and scoring milestones. A single season slicer dynamically updates every visual on the page.
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
+![Data Analytics](https://img.shields.io/badge/Data%20Analytics-4CAF50?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
 
-📸 Dashboard Preview
-Screen Recording 2026-04-28 105557
-*Video Preview for season slicer working dynamically for images, points table, players, and Champion stats
+> An interactive Power BI dashboard analysing **17 seasons of IPL data (2008–2025)** — covering match outcomes, player performances, team standings, and scoring milestones. A single season slicer dynamically updates every visual on the page.
 
-image
-2025 Season shown — RCB Champions, Punjab Kings Runner-Up
+---
 
-image
-2023 Season shown — CSK Champions, Gujarat Titans Runner-Up
+## 📸 Dashboard Preview
 
-🎯 Project Objective
+<img width="400" height="220" alt="Screen Recording 2026-04-28 105557" src="https://github.com/user-attachments/assets/f0a45374-9958-4bef-a9dd-2639143ce6ae" />
+
+> *Video Preview for season slicer working dynamically for images, points table, players, and Champion stats
+
+<img width="674" height="372" alt="image" src="https://github.com/user-attachments/assets/ab6def26-bb5c-48f1-b8cd-26acd1c92bc2" />
+
+
+> *2025 Season shown — RCB Champions, Punjab Kings Runner-Up*
+
+<img width="674" height="372" alt="image" src="https://github.com/user-attachments/assets/6dabfcb7-489d-4d65-83bd-1b9811c7c4ac" />
+
+
+> *2023 Season shown — CSK Champions, Gujarat Titans Runner-Up*
+
+---
+
+## 🎯 Project Objective
+
 Cricket generates enormous amounts of structured data every season. The goal of this project was to transform raw IPL match and player data into a clean, executive-ready dashboard that any cricket fan, analyst, or team management stakeholder could use to instantly understand a season's story — without writing a single SQL query or scrolling through spreadsheets.
 
-📊 Dashboard Features
-🔵 Primary KPIs (Season-level)
-KPI	Description
-Season Champion	Winning team with dynamic logo
-Season Runner-Up	Second-place team with dynamic logo
-🟡 Secondary KPIs (Match Overview)
-KPI	2025 Value
-Total Sixes	1,296
-Total Fours	2,251
-Total Matches	74
-Total Teams	10
-Centuries	9
-Half-Centuries	143
-Total Venues	14
-🟠 Player Spotlight Cards
-Each card shows Player Name, Stat Count, Team Name, and a dynamically rendered player image:
+---
 
-🟠 Orange Cap — Top run-scorer (B Sai Sudharsan — 759 runs, Gujarat Titans)
-🟣 Purple Cap — Top wicket-taker (M Prasidh Krishna — 25 wickets, Gujarat Titans)
-🏏 Most Fours — B Sai Sudharsan — 88 fours, Gujarat Titans
-💥 Most Sixes — N Pooran — 40 sixes, Lucknow Super Giants
-📋 Points Table
+## 📊 Dashboard Features
+
+### 🔵 Primary KPIs (Season-level)
+| KPI | Description |
+|-----|-------------|
+| **Season Champion** | Winning team with dynamic logo |
+| **Season Runner-Up** | Second-place team with dynamic logo |
+
+### 🟡 Secondary KPIs (Match Overview)
+| KPI | 2025 Value |
+|-----|-----------|
+| Total Sixes | 1,296 |
+| Total Fours | 2,251 |
+| Total Matches | 74 |
+| Total Teams | 10 |
+| Centuries | 9 |
+| Half-Centuries | 143 |
+| Total Venues | 14 |
+
+### 🟠 Player Spotlight Cards
+Each card shows **Player Name**, **Stat Count**, **Team Name**, and a **dynamically rendered player image**:
+
+- 🟠 **Orange Cap** — Top run-scorer (B Sai Sudharsan — 759 runs, Gujarat Titans)
+- 🟣 **Purple Cap** — Top wicket-taker (M Prasidh Krishna — 25 wickets, Gujarat Titans)
+- 🏏 **Most Fours** — B Sai Sudharsan — 88 fours, Gujarat Titans
+- 💥 **Most Sixes** — N Pooran — 40 sixes, Lucknow Super Giants
+
+### 📋 Points Table
 Full league standings with:
+- Team Logo + Team Name
+- Matches Played | Won | Lost | NR | Tie
+- **Total Points** (2 pts = Win, 1 pt = NR/Tie, 0 pts = Loss)
 
-Team Logo + Team Name
-Matches Played | Won | Lost | NR | Tie
-Total Points (2 pts = Win, 1 pt = NR/Tie, 0 pts = Loss)
-🛠️ Technical Implementation
-Data Modelling
-Structured a star schema with a central matches fact table linked to teams, players, and deliveries dimension tables
-Built relationships enabling cross-filtering between all visuals via the season slicer
-📐 DAX Measures Reference — IPL Season Analysis Dashboard
-Complete reference of all DAX measures used in IPL_Dashboard.pbix Organised by category. All measures are season-context aware via the IPL Season slicer.
+---
 
-🏆 Season Result Measures
+## 🛠️ Technical Implementation
+
+### Data Modelling
+- Structured a star schema with a central `matches` fact table linked to `teams`, `players`, and `deliveries` dimension tables
+- Built relationships enabling cross-filtering between all visuals via the season slicer
+
+### 📐 DAX Measures Reference — IPL Season Analysis Dashboard
+
+> Complete reference of all DAX measures used in `IPL_Dashboard.pbix`
+> Organised by category. All measures are season-context aware via the IPL Season slicer.
+
+---
+
+#### 🏆 Season Result Measures
+
+```dax
 --Season Winner = 
  VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])    --2025
 
@@ -126,7 +159,13 @@ VAR Team2 = CALCULATE(MAX(ipl_matches_data[team2]),  --Team 2
 
 RETURN
 LOOKUPVALUE(teams_data[image_url], teams_data[team_name], [Runner Up])
-📊 Secondary KPI Measures
+```
+
+---
+
+#### 📊 Secondary KPI Measures
+
+```dax
 -- Total Matches in selected season
 Total Matches = 
 CALCULATE(DISTINCTCOUNT(ipl_matches_data[match_id]))
@@ -149,7 +188,13 @@ Totat 4's =
 
 CALCULATE(COUNTROWS(ball_by_ball_data), ball_by_ball_data[batter_runs]=4,
             KEEPFILTERS(VALUES(ipl_matches_data[season])))
-🏅 Centuries & Half-Centuries
+```
+
+---
+
+#### 🏅 Centuries & Half-Centuries
+
+```dax
 -- Centuries (individual innings of 100+ runs)
 Centuries = 
 
@@ -183,7 +228,13 @@ VAR BatterRuns =
 VAR CenturyCount = FILTER(BatterRuns, [Total Runs] >= 50 && [Total Runs] < 100)
 
 RETURN COUNTROWS(CenturyCount)
-🟠 Orange Cap Measures (Top Run Scorer)
+```
+
+---
+
+#### 🟠 Orange Cap Measures (Top Run Scorer)
+
+```dax
 -- Orange Cap Holder name
 Orange Cap Holder = 
 
@@ -215,7 +266,13 @@ VAR RunSummary =
 VAR MaxRuns = MAXX(RunSummary, [Total Runs])
 
    RETURN MaxRuns
-🟣 Purple Cap Measures (Top Wicket Taker)
+```
+
+---
+
+#### 🟣 Purple Cap Measures (Top Wicket Taker)
+
+```dax
 -- Purple Cap Holder name
 Purple Cap Holder = 
 
@@ -292,7 +349,13 @@ VAR MaxWickets = MAXX(WicketSummary, [WicketCount])
 
 RETURN MaxWickets
 
-🏏 Top Fours Measures
+```
+
+---
+
+#### 🏏 Top Fours Measures
+
+```dax
 -- Top Fours player name
 Top Fours Player name = 
 
@@ -357,7 +420,13 @@ Var BatterTeam =
                 FILTER(SeasonFours, ball_by_ball_data[batter] = MAXX(TopFoursPlayer, ball_by_ball_data[batter])))
 
 RETURN BatterTeam
-💥🏏 Top Sixes Measures
+```
+
+---
+
+#### 💥🏏 Top Sixes Measures
+
+```dax
 -- Top Sixes player name
 Top Sixes Player name = 
 
@@ -424,7 +493,13 @@ Var BatterTeam =
 
 RETURN BatterTeam
 
-📋 Points Table Measures
+```
+
+---
+
+#### 📋 Points Table Measures
+
+```dax
 -- Matches Played per team
 Matches Played = 
 
@@ -540,40 +615,66 @@ RETURN (Win*2) + NR
 -- IPL Season (slicer bridge measure)
 IPL Season =
     SELECTEDVALUE(ipl_matches_data[season])
-📌 Data Model Reference
-Table	Type	Key Columns
-ipl_matches_data	Fact (match level)	match_id, season, match_winner, match_type
-ball_by_ball_data	Fact (ball level)	match_id, batter, bowler, batter_runs
-players-data-updated	Dimension	player_name, player_image, player_id
-teams_data	Dimension	team_name, team_id, image_url
-Relationships:
+```
 
-ipl_matches_data[match_id] → ball_by_ball_data[match_id] (One-to-Many)
-players-data-updated[player_id] → ipl_matches_data[player_of_match] (One-to-Many)
-teams_data[team_name] → ipl_matches_data[team1/team2/match_winner] (One-to-Many)
-All measures are season-context aware — they filter automatically based on the IPL Season slicer selection.
+---
 
-🖼️ Dynamic Image Rendering
-Player and team images are loaded via URL-based image columns in the data model
-Conditional rendering ensures the correct player image appears per season without manual filtering
-📦 Data Source
-Dataset files (Excel) and images sourced from a shared Drive folder — Click here to access.
-Player images sourced from publicly available IPL/ESPN Cricinfo URLs
-💡 Key Learnings
-Designing a single-slicer driven dashboard that controls 15+ visuals simultaneously
-Writing DAX measures for dynamic TOPN ranking (Orange Cap, Purple Cap logic)
-Implementing conditional image rendering in Power BI using URL-based image columns
-Building a points table with calculated columns matching real IPL scoring rules
-Creating executive-ready layouts — clean, minimal, no chart junk
-🔮 Future Improvements
- Add season-over-season trend comparisons (e.g., average sixes per match over years)
- Integrate venue-level heatmaps showing team win rates by stadium
- Add a player career tracker showing performance across multiple seasons
- Publish to Power BI Service for web-based sharing
-👩‍💻 About Me
-Gayatri Bodhe — M.Sc. Computer Science student at Kaveri College, Pune
+## 📌 Data Model Reference
+
+| Table | Type | Key Columns |
+|-------|------|-------------|
+| `ipl_matches_data` | Fact (match level) | `match_id`, `season`, `match_winner`, `match_type` |
+| `ball_by_ball_data` | Fact (ball level) | `match_id`, `batter`, `bowler`, `batter_runs` |
+| `players-data-updated` | Dimension | `player_name`, `player_image`, `player_id` |
+| `teams_data` | Dimension | `team_name`, `team_id`, `image_url` |
+
+**Relationships:**
+- `ipl_matches_data[match_id]` → `ball_by_ball_data[match_id]` (One-to-Many)
+- `players-data-updated[player_id]` → `ipl_matches_data[player_of_match]` (One-to-Many)
+- `teams_data[team_name]` → `ipl_matches_data[team1/team2/match_winner]` (One-to-Many)
+
+*All measures are season-context aware — they filter automatically based on the IPL Season slicer selection.*
+
+### 🖼️ Dynamic Image Rendering
+- Player and team images are loaded via **URL-based image columns** in the data model
+- Conditional rendering ensures the correct player image appears per season without manual filtering
+
+---
+
+## 📦 Data Source
+
+- Dataset files (Excel) and images sourced from a shared Drive folder — [Click here to access](https://drive.google.com/drive/folders/1OS0t10CvR_SgLB-DpqoLHCOr66dIIxO7).
+- Player images sourced from publicly available IPL/ESPN Cricinfo URLs
+
+---
+
+## 💡 Key Learnings
+
+- Designing a **single-slicer driven dashboard** that controls 15+ visuals simultaneously
+- Writing **DAX measures** for dynamic TOPN ranking (Orange Cap, Purple Cap logic)
+- Implementing **conditional image rendering** in Power BI using URL-based image columns
+- Building a **points table with calculated columns** matching real IPL scoring rules
+- Creating **executive-ready layouts** — clean, minimal, no chart junk
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Add season-over-season **trend comparisons** (e.g., average sixes per match over years)
+- [ ] Integrate **venue-level heatmaps** showing team win rates by stadium
+- [ ] Add a **player career tracker** showing performance across multiple seasons
+- [ ] Publish to **Power BI Service** for web-based sharing
+
+---
+
+## 👩‍💻 About Me
+
+**Gayatri Bodhe** — M.Sc. Computer Science student at Kaveri College, Pune  
 Aspiring Data Analyst | Power BI | SQL | Python | Flutter Developer
 
-LinkedIn GitHub
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gayatri-bodhe/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/GayatriBodhe)
 
-If you found this useful, please ⭐ star the repo — it helps others find it!
+---
+
+*If you found this useful, please ⭐ star the repo — it helps others find it!*
